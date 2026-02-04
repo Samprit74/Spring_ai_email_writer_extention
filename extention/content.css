@@ -1,0 +1,101 @@
+/* =====================================================
+   AI Reply – Gmail Send-style Split Button (Spring Boot)
+   ===================================================== */
+
+/* Shared base */
+.ai-email-writer-button,
+.ai-tone-dropdown {
+  height: 36px;
+  border: none !important;
+  background: #6DB33F !important; /* Spring Boot primary */
+  color: #ffffff !important;
+  font-weight: 500;
+
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.15) !important;
+
+  /* CRITICAL: override Gmail */
+  min-width: unset !important;
+}
+
+/* ================= LEFT (main) ================= */
+
+.ai-email-writer-button {
+  padding: 0 18px;
+  border-radius: 18px 0 0 18px !important;
+  white-space: nowrap;
+}
+
+/* ================= RIGHT (caret only) ================= */
+
+.ai-tone-dropdown {
+  width: 28px !important;
+  padding: 0 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 0 18px 18px 0 !important;
+
+  /* hide any text forever */
+  font-size: 0 !important;
+  line-height: 0 !important;
+
+  /* divider */
+  border-left: 2px solid rgba(255,255,255,.35) !important;
+}
+
+/* caret */
+.ai-tone-dropdown::after {
+  content: "▾";
+  font-size: 16px;
+  line-height: 1;
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+/* ================= Hover ================= */
+
+.ai-email-writer-button:hover,
+.ai-tone-dropdown:hover {
+  background: #5FA336 !important; /* Spring Boot hover */
+}
+
+/* ================= Disabled ================= */
+
+.ai-email-writer-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   Dropdown Menu
+   ===================================================== */
+
+.ai-tone-menu {
+  position: absolute;
+  margin-top: 6px;
+  min-width: 150px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 6px 0;
+  z-index: 1000;
+  box-shadow: 0 6px 16px rgba(0,0,0,.18);
+}
+
+.ai-tone-item {
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #202124;
+  cursor: pointer;
+}
+
+.ai-tone-item:hover {
+  background: #f1f8ec; /* subtle Spring green tint */
+}
+
+.ai-tone-item.selected {
+  font-weight: 500;
+  background: #e6f4ea;
+  color: #1e4620;
+}

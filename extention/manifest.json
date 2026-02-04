@@ -1,0 +1,46 @@
+{
+  "name": "Email Writer Extension",
+  "description": "An extension to help write emails quickly.",
+  "version": "1.0",
+  "manifest_version": 3,
+
+  "permissions": ["activeTab", "storage"],
+
+  "host_permissions": [
+    "https://localhost:8080/*",
+    "*://mail.google.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "js": ["content.js"],
+      "matches": ["*://mail.google.com/*"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["*://mail.google.com/*"]
+    }
+  ],
+
+  "icons": {
+    "16": "hello_extensions.png",
+    "32": "hello_extensions.png",
+    "48": "hello_extensions.png",
+    "128": "hello_extensions.png"
+  },
+
+  "action": {
+    "default_title": "Email Writer Assistant",
+    "default_icon": {
+      "16": "hello_extensions.png",
+      "32": "hello_extensions.png",
+      "48": "hello_extensions.png",
+      "128": "hello_extensions.png"
+    }
+  }
+}

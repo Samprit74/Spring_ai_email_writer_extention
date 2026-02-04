@@ -1,0 +1,119 @@
+/* Importing a refined, clean font */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap');
+
+:root {
+  --off-white: #fcfcfc;
+  --paper-white: #ffffff;
+  --soft-ivory: #f7f7f2;
+  --border-silk: #eaeaea;
+  --text-charcoal: #2d3436;
+  --accent-muted: #636e72;
+
+  font-family: 'Instrument Sans', sans-serif;
+  background-color: var(--soft-ivory);
+  color: var(--text-charcoal);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* Very subtle grain texture to look like paper */
+  background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+}
+
+/* The Main UI Container - The "Sheet of Paper" */
+.MuiContainer-root {
+  background: var(--paper-white) !important;
+  border: 1px solid var(--border-silk);
+  border-radius: 4px !important; /* Sharp, clean edges over round bubbly ones */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+  padding: 60px !important;
+  transition: box-shadow 0.4s ease;
+}
+
+/* Typography as Poetry */
+h1 {
+  font-family: 'Playfair Display', serif !important;
+  font-style: italic;
+  font-weight: 500 !important;
+  font-size: 2.8rem !important;
+  color: var(--text-charcoal);
+  text-align: center;
+  margin-bottom: 40px !important;
+  letter-spacing: -0.02em;
+}
+
+/* TextField Customization */
+.MuiTextField-root, .MuiFormControl-root {
+  margin-bottom: 24px !important;
+}
+
+.MuiOutlinedInput-root {
+  background-color: var(--off-white);
+  border-radius: 2px !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: var(--border-silk) !important;
+}
+
+/* The Button - Minimalist & Weighted */
+.MuiButton-containedPrimary {
+  background-color: var(--text-charcoal) !important; /* Dark contrast */
+  color: var(--paper-white) !important;
+  border-radius: 2px !important;
+  padding: 14px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: opacity 0.3s ease !important;
+}
+
+.MuiButton-containedPrimary:hover {
+  opacity: 0.85;
+  background-color: var(--text-charcoal) !important;
+}
+
+.MuiButton-containedPrimary:disabled {
+  background-color: var(--soft-ivory) !important;
+  color: #ccc !important;
+}
+
+/* Result Area */
+.MuiTypography-h6 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem !important;
+  margin-top: 40px !important;
+  border-bottom: 1px solid var(--border-silk);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+/* Logo Animation (Subtle) */
+.logo {
+  height: 4em;
+  opacity: 0.6;
+  filter: grayscale(100%);
+  transition: opacity 0.5s ease;
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+/* Custom Scrollbar for a clean look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--soft-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 10px;
+}
